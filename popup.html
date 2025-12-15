@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Bot</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 Upload Bot</h1>
+        
+        <div class="info-box">
+            <p><strong>📍 Supported Pages:</strong></p>
+            <p style="margin: 5px 0; font-size: 12px;">• hailuoai.video/create/image-to-video</p>
+            <p style="margin: 5px 0; font-size: 12px;">• hailuo.toolsclick.cloud/create/index.php</p>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+                <p id="status-indicator" style="margin: 0;">🔍 Checking upload field...</p>
+                <button type="button" id="retry-connection-btn" class="btn-small" style="display: none; padding: 4px 10px; font-size: 11px;">Retry Connection</button>
+            </div>
+        </div>
+
+        <div id="alert" class="alert"></div>
+
+        <form id="upload-form">
+            <div class="form-group">
+                <label for="prompt-input">✍️ Prompt:</label>
+                <textarea id="prompt-input" placeholder="Enter your prompt for video generation..." rows="4" required></textarea>
+            </div>
+
+            <div class="button-group">
+                <button type="button" id="start-btn" class="btn-primary">Start Upload</button>
+                <button type="button" id="stop-btn" class="btn-danger" disabled>Stop Upload</button>
+            </div>
+            
+            <div class="info-box" style="margin-top: 15px;">
+                <p style="font-size: 12px; margin: 0;">💡 <strong>Note:</strong> When you click "Start Upload", a file picker will open. Select your folder containing images.</p>
+            </div>
+        </form>
+
+        <div class="status-box">
+            <h3>📊 Status</h3>
+            <div class="status-item">
+                <span class="status-label">Upload Field:</span>
+                <span class="status-value" id="status-field">🔍 Checking...</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Images Selected:</span>
+                <span class="status-value" id="status-images">0</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Current Image:</span>
+                <span class="status-value" id="status-current">-</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Progress:</span>
+                <span class="status-value" id="status-progress">-</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Last Action:</span>
+                <span class="status-value" id="status-action">Ready</span>
+            </div>
+        </div>
+
+        <div class="error-box" id="error-box" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <h3>⚠️ Errors</h3>
+                <button type="button" id="clear-errors-btn" class="btn-small" style="padding: 4px 8px; font-size: 11px;">Clear</button>
+            </div>
+            <div id="error-list"></div>
+        </div>
+
+        <div class="info-box" id="debug-info" style="display: none; margin-top: 15px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                <p style="font-size: 11px; margin: 0;"><strong>💡 Debug Info:</strong></p>
+                <button type="button" id="clear-debug-btn" class="btn-small" style="padding: 4px 8px; font-size: 11px;">Clear</button>
+            </div>
+            <p id="debug-text" style="font-size: 11px; margin: 5px 0 0 0; white-space: pre-wrap; word-break: break-all;"></p>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
+
